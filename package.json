@@ -13,6 +13,7 @@
     "test:integration": "jest --testPathIgnorePatterns=unit",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "seed": "tsx -r dotenv/config prisma/seed.ts",
     "build": "prisma generate && tsc"
   },
   "keywords": [],
