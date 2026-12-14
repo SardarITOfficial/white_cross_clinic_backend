@@ -39,3 +39,20 @@ export const requirePatient = (
   }
   next();
 };
+
+
+export const requirePatientOrRole =
+  (...roles: string[]) =>
+  (req: Request, _res: Response, next: NextFunction): void => {
+    const user = req.user;
+    if (!user) {
+      return next(new AppError("Forbidden", 403));
+    }
+    if (user.kind === "patient") {
+      return next();
+    }
+    if (roles.some((role) => user.roles.includes(role))) {
+      return next();
+    }
+    return next(new AppError("Forbidden", 403));
+  };
