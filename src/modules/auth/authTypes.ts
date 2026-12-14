@@ -1,36 +1,45 @@
-export type UserRole = "user" | "solver";
+export type AccountKind = "patient" | "staff";
 
-export interface AuthUser {
+export type TokenOwner = { patientId: string } | { staffId: string };
+
+export interface AuthenticatedUser {
   id: string;
-  name: string;
+  kind: AccountKind;
   email: string;
-  role: UserRole;
+  firstName: string;
+  lastName: string;
+  roles: string[];
+  permissions: string[];
 }
 
-export interface AuthUserWithPassword extends AuthUser {
+export interface AccessTokenPayload {
+  id: string;
+  kind: AccountKind;
+}
+
+export interface TokenPair {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface RegisterPatientInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string;
   password: string;
 }
 
-export interface RegisterInput {
-  name: string;
+export interface CreateStaffInput {
+  firstName: string;
+  lastName: string;
   email: string;
+  phone?: string;
   password: string;
-  solver?: boolean;
+  roles: string[];
 }
 
 export interface LoginInput {
   email: string;
   password: string;
-}
-
-export interface CreateUserInput {
-  name: string;
-  email: string;
-  password: string;
-  role: UserRole;
-}
-
-export interface AuthResult {
-  user: AuthUser;
-  token: string;
 }
