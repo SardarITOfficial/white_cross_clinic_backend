@@ -1,10 +1,17 @@
-import { jest } from "@jest/globals";
+import {
+  jest,
+  describe,
+  it,
+  expect,
+  beforeAll,
+  beforeEach,
+} from "@jest/globals";
 import bcrypt from "bcryptjs";
 
 process.env.DATABASE_URL = "postgresql://test:test@localhost:5432/test";
 process.env.JWT_SECRET = "test-secret";
 
-const asyncMock = () => jest.fn<(...args: never[]) => Promise<unknown>>();
+const asyncMock = () => jest.fn<(...args: any[]) => Promise<any>>();
 
 const repo = {
   patientEmailExists: asyncMock(),
