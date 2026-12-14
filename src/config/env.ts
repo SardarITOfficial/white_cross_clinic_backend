@@ -30,6 +30,10 @@ const env = {
   port: Number(process.env.PORT) || 5000,
   databaseUrl: process.env.DATABASE_URL!,
   jwtSecret: process.env.JWT_SECRET!,
+  accessTokenExpiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || "15m",
+  refreshTokenExpiresInDays:
+    Number(process.env.REFRESH_TOKEN_EXPIRES_IN_DAYS) || 7,
+  clientUrl: process.env.CLIENT_URL || "http://localhost:3000",
   databaseProvider,
 };
 
