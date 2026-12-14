@@ -42,6 +42,9 @@ model MedicalTest {
 
   category     Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   packageTests PackageTest[]
+  cartItems    CartItem[]    // NEW
+  bookingItems BookingItem[] // NEW
+  orderItems   OrderItem[]   // NEW
 
   @@index([categoryId])
   @@map("medical_tests")

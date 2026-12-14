@@ -17,8 +17,17 @@ model Patient {
   updatedAt       DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt       DateTime?     @map("deleted_at") @db.Timestamptz(6)
 
-  profile   PatientProfile?
-  addresses PatientAddress[]
+  profile       PatientProfile?
+  addresses     PatientAddress[]
+  carts         Cart[]           // NEW
+  bookings      Booking[]        // NEW
+  orders        Order[]          // NEW
+  payments      Payment[]        // NEW
+  conversations Conversation[]   // NEW
+  sentMessages  Message[]        // NEW
+  notifications Notification[]   // NEW
+  emailLogs     EmailLog[]       // NEW
+  couponUsages  CouponUsage[]    // NEW
 
   @@map("patients")
 }
@@ -35,9 +44,16 @@ model Staff {
   updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt    DateTime?     @map("deleted_at") @db.Timestamptz(6)
 
-  staffRoles    StaffRole[]
-  profile       StaffProfile?
-  doctorProfile DoctorProfile?
+  staffRoles               StaffRole[]
+  profile                  StaffProfile?
+  doctorProfile            DoctorProfile?
+  approvedBookings         Booking[]                  // NEW
+  processedRefunds         Refund[]                   // NEW
+  conversationParticipants ConversationParticipant[]  // NEW
+  sentMessages             Message[]                  // NEW
+  notifications            Notification[]             // NEW
+  emailLogs                EmailLog[]                 // NEW
+  auditLogs                AuditLog[]                 // NEW
 
   @@map("staff")
 }
