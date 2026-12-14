@@ -1,0 +1,91 @@
+enum AccountStatus {
+  active
+  inactive
+  suspended
+}
+
+model Patient {
+  id              String        @id @default(uuid()) @db.Uuid
+  firstName       String        @map("first_name") @db.VarChar(100)
+  lastName        String        @map("last_name") @db.VarChar(100)
+  email           String        @unique @db.VarChar(255)
+  phone           String?       @db.VarChar(30)
+  passwordHash    String        @map("password_hash")
+  emailVerifiedAt DateTime?     @map("email_verified_at") @db.Timestamptz(6)
+  status          AccountStatus @default(active)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt       DateTime?     @map("deleted_at") @db.Timestamptz(6)
+
+  profile   PatientProfile?
+  addresses PatientAddress[]
+
+  @@map("patients")
+}
+
+model Staff {
+  id           String        @id @default(uuid()) @db.Uuid
+  firstName    String        @map("first_name") @db.VarChar(100)
+  lastName     String        @map("last_name") @db.VarChar(100)
+  email        String        @unique @db.VarChar(255)
+  phone        String?       @db.VarChar(30)
+  passwordHash String        @map("password_hash")
+  status       AccountStatus @default(active)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt    DateTime?     @map("deleted_at") @db.Timestamptz(6)
+
+  staffRoles    StaffRole[]
+  profile       StaffProfile?
+  doctorProfile DoctorProfile?
+
+  @@map("staff")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique @db.VarChar(50)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  staffRoles      StaffRole[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique @db.VarChar(100)
+  description String?
+
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model StaffRole {
+  id      String @id @default(uuid()) @db.Uuid
+  staffId String @map("staff_id") @db.Uuid
+  roleId  String @map("role_id") @db.Uuid
+
+  staff Staff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  role  Role  @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@unique([staffId, roleId])
+  @@index([roleId])
+  @@map("staff_roles")
+}
+
+model RolePermission {
+  id           String @id @default(uuid()) @db.Uuid
+  roleId       String @map("role_id") @db.Uuid
+  permissionId String @map("permission_id") @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}

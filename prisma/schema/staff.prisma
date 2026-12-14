@@ -1,0 +1,31 @@
+model StaffProfile {
+  id           String    @id @default(uuid()) @db.Uuid
+  staffId      String    @unique @map("staff_id") @db.Uuid
+  employeeId   String    @unique @map("employee_id") @db.VarChar(50)
+  designation  String?   @db.VarChar(100)
+  department   String?   @db.VarChar(100)
+  profileImage String?   @map("profile_image")
+  joinedAt     DateTime? @map("joined_at") @db.Date
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  staff Staff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@map("staff_profiles")
+}
+
+model DoctorProfile {
+  id              String   @id @default(uuid()) @db.Uuid
+  staffId         String   @unique @map("staff_id") @db.Uuid
+  licenseNumber   String   @unique @map("license_number") @db.VarChar(100)
+  qualification   String?
+  specialization  String?  @db.VarChar(150)
+  experienceYears Int?     @map("experience_years")
+  biography       String?
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  staff Staff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@map("doctor_profiles")
+}

@@ -18,8 +18,8 @@ Backend starter template built with Node.js, Express.js, TypeScript, PostgreSQL,
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shahinsamiur/express_template.git
-cd express_template
+git clone https://github.com/SardarITOfficial/white_cross_clinic_backend
+cd white_cross_clinic_backend
 ```
 
 ### 2. Install Dependencies
