@@ -9,6 +9,7 @@ import authRoutes from "./modules/auth/authRoutes.js";
 import patientRoutes from "./modules/patient/patientRoutes.js";
 import swaggerSpec from "./config/swagger.js";
 import staffRoutes from "./modules/staff/staffRoutes.js";
+import doctorRoutes from "./modules/doctor/doctorRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -88,6 +89,7 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/v1/patients", patientRoutes);
 app.use("/api/v1/admin/staff", staffRoutes);
+app.use("/api/v1/doctors", doctorRoutes);
 app.use(errorHandler);
 
 export default app;
