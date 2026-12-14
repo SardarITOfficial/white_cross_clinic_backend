@@ -1,0 +1,17 @@
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  staffId    String?  @map("staff_id") @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(100)
+  entityId   String   @map("entity_id") @db.Uuid
+  oldValues  Json?    @map("old_values")
+  newValues  Json?    @map("new_values")
+  ipAddress  String?  @map("ip_address") @db.VarChar(50)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  staff Staff? @relation(fields: [staffId], references: [id], onDelete: Restrict)
+
+  @@index([staffId])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}

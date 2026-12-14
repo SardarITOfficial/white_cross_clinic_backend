@@ -1,0 +1,78 @@
+enum PaymentStatus {
+  pending
+  processing
+  succeeded
+  failed
+  cancelled
+}
+
+enum RefundStatus {
+  pending
+  succeeded
+  failed
+}
+
+enum WebhookProcessingStatus {
+  pending
+  processed
+  failed
+}
+
+model Payment {
+  id              String        @id @default(uuid()) @db.Uuid
+  orderId         String        @map("order_id") @db.Uuid
+  patientId       String        @map("patient_id") @db.Uuid
+  paymentGateway  String        @default("stripe") @map("payment_gateway") @db.VarChar(50)
+  transactionId   String?       @map("transaction_id") @db.VarChar(255)
+  paymentIntentId String?       @unique @map("payment_intent_id") @db.VarChar(255)
+  amount          Decimal       @db.Decimal(10, 2)
+  currency        String        @db.VarChar(10)
+  status          PaymentStatus @default(pending)
+  paymentMethod   String?       @map("payment_method") @db.VarChar(50)
+  paidAt          DateTime?     @map("paid_at") @db.Timestamptz(6)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  order         Order                  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  patient       Patient                @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  refunds       Refund[]
+  webhookEvents PaymentWebhookEvent[]
+
+  @@index([orderId])
+  @@index([patientId])
+  @@map("payments")
+}
+
+model Refund {
+  id                  String       @id @default(uuid()) @db.Uuid
+  paymentId           String       @map("payment_id") @db.Uuid
+  refundTransactionId String?      @map("refund_transaction_id") @db.VarChar(255)
+  amount              Decimal      @db.Decimal(10, 2)
+  reason              String?
+  status              RefundStatus @default(pending)
+  processedById       String?      @map("processed_by") @db.Uuid
+  refundedAt          DateTime?    @map("refunded_at") @db.Timestamptz(6)
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  payment     Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  processedBy Staff?  @relation(fields: [processedById], references: [id], onDelete: Restrict)
+
+  @@index([paymentId])
+  @@index([processedById])
+  @@map("refunds")
+}
+
+model PaymentWebhookEvent {
+  id               String                  @id @default(uuid()) @db.Uuid
+  eventId          String                  @unique @map("event_id") @db.VarChar(255)
+  eventType        String                  @map("event_type") @db.VarChar(150)
+  paymentId        String?                 @map("payment_id") @db.Uuid
+  processingStatus WebhookProcessingStatus @default(pending) @map("processing_status")
+  processedAt      DateTime?               @map("processed_at") @db.Timestamptz(6)
+  createdAt        DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  @@index([paymentId])
+  @@map("payment_webhook_events")
+}

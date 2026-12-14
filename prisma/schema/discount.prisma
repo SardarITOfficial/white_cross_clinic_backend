@@ -1,0 +1,42 @@
+enum DiscountType {
+  percentage
+  fixed
+}
+
+model Coupon {
+  id                 String       @id @default(uuid()) @db.Uuid
+  code               String       @unique @db.VarChar(50)
+  description        String?
+  discountType       DiscountType @map("discount_type")
+  discountValue      Decimal      @map("discount_value") @db.Decimal(10, 2)
+  minimumOrderAmount Decimal?     @map("minimum_order_amount") @db.Decimal(10, 2)
+  maximumDiscount    Decimal?     @map("maximum_discount") @db.Decimal(10, 2)
+  usageLimit         Int?         @map("usage_limit")
+  perPatientLimit    Int?         @map("per_patient_limit")
+  startsAt           DateTime?    @map("starts_at") @db.Timestamptz(6)
+  expiresAt          DateTime?    @map("expires_at") @db.Timestamptz(6)
+  isActive           Boolean      @default(true) @map("is_active")
+  createdAt          DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  usages CouponUsage[]
+
+  @@map("coupons")
+}
+
+model CouponUsage {
+  id             String   @id @default(uuid()) @db.Uuid
+  couponId       String   @map("coupon_id") @db.Uuid
+  patientId      String   @map("patient_id") @db.Uuid
+  orderId        String   @map("order_id") @db.Uuid
+  discountAmount Decimal  @map("discount_amount") @db.Decimal(10, 2)
+  usedAt         DateTime @default(now()) @map("used_at") @db.Timestamptz(6)
+
+  coupon  Coupon  @relation(fields: [couponId], references: [id], onDelete: Restrict)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([couponId, patientId])
+  @@index([orderId])
+  @@map("coupon_usages")
+}

@@ -1,0 +1,61 @@
+enum OrderPaymentStatus {
+  pending
+  paid
+  failed
+  refunded
+  partially_refunded
+}
+
+enum OrderStatus {
+  pending
+  processing
+  completed
+  cancelled
+}
+
+model Order {
+  id             String             @id @default(uuid()) @db.Uuid
+  orderNumber    String             @unique @map("order_number") @db.VarChar(50)
+  patientId      String             @map("patient_id") @db.Uuid
+  bookingId      String?            @map("booking_id") @db.Uuid
+  subtotal       Decimal            @db.Decimal(10, 2)
+  discountAmount Decimal            @default(0) @map("discount_amount") @db.Decimal(10, 2)
+  taxAmount      Decimal            @default(0) @map("tax_amount") @db.Decimal(10, 2)
+  totalAmount    Decimal            @map("total_amount") @db.Decimal(10, 2)
+  paymentStatus  OrderPaymentStatus @default(pending) @map("payment_status")
+  orderStatus    OrderStatus        @default(pending) @map("order_status")
+  billingAddress Json?              @map("billing_address")
+  notes          String?
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient      Patient       @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  booking      Booking?      @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  items        OrderItem[]
+  payments     Payment[]
+  couponUsages CouponUsage[]
+
+  @@index([patientId, paymentStatus])
+  @@index([bookingId])
+  @@map("orders")
+}
+
+model OrderItem {
+  id            String   @id @default(uuid()) @db.Uuid
+  orderId       String   @map("order_id") @db.Uuid
+  medicalTestId String?  @map("medical_test_id") @db.Uuid
+  packageId     String?  @map("package_id") @db.Uuid
+  itemName      String   @map("item_name") @db.VarChar(255)
+  itemCode      String   @map("item_code") @db.VarChar(100)
+  unitPrice     Decimal  @map("unit_price") @db.Decimal(10, 2)
+  quantity      Int      @default(1)
+  subtotal      Decimal  @db.Decimal(10, 2)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  medicalTest MedicalTest? @relation(fields: [medicalTestId], references: [id], onDelete: Restrict)
+  package     Package?     @relation(fields: [packageId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@map("order_items")
+}

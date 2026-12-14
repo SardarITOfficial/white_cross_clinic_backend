@@ -1,0 +1,56 @@
+enum BookingType {
+  clinic
+  home_collection
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  completed
+  cancelled
+  rejected
+}
+
+model Booking {
+  id            String        @id @default(uuid()) @db.Uuid
+  bookingNumber String        @unique @map("booking_number") @db.VarChar(50)
+  patientId     String        @map("patient_id") @db.Uuid
+  bookingDate   DateTime      @map("booking_date") @db.Date
+  bookingTime   DateTime      @map("booking_time") @db.Time(6)
+  bookingType   BookingType   @map("booking_type")
+  status        BookingStatus @default(pending)
+  notes         String?
+  totalAmount   Decimal       @map("total_amount") @db.Decimal(10, 2)
+  approvedById  String?       @map("approved_by") @db.Uuid
+  approvedAt    DateTime?     @map("approved_at") @db.Timestamptz(6)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient    Patient       @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  approvedBy Staff?        @relation(fields: [approvedById], references: [id], onDelete: Restrict)
+  items      BookingItem[]
+  orders     Order[]
+
+  @@index([patientId, status])
+  @@index([approvedById])
+  @@map("bookings")
+}
+
+model BookingItem {
+  id            String   @id @default(uuid()) @db.Uuid
+  bookingId     String   @map("booking_id") @db.Uuid
+  medicalTestId String?  @map("medical_test_id") @db.Uuid
+  packageId     String?  @map("package_id") @db.Uuid
+  itemName      String   @map("item_name") @db.VarChar(255)
+  unitPrice     Decimal  @map("unit_price") @db.Decimal(10, 2)
+  quantity      Int      @default(1)
+  subtotal      Decimal  @db.Decimal(10, 2)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking     Booking      @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  medicalTest MedicalTest? @relation(fields: [medicalTestId], references: [id], onDelete: Restrict)
+  package     Package?     @relation(fields: [packageId], references: [id], onDelete: Restrict)
+
+  @@index([bookingId])
+  @@map("booking_items")
+}

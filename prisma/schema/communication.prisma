@@ -1,0 +1,61 @@
+enum ConversationStatus {
+  open
+  closed
+}
+
+enum MessageType {
+  text
+  image
+  file
+}
+
+model Conversation {
+  id        String             @id @default(uuid()) @db.Uuid
+  patientId String             @map("patient_id") @db.Uuid
+  subject   String             @db.VarChar(255)
+  status    ConversationStatus @default(open)
+  createdAt DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient      Patient                   @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@index([patientId, status])
+  @@map("conversations")
+}
+
+model ConversationParticipant {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @map("conversation_id") @db.Uuid
+  staffId        String   @map("staff_id") @db.Uuid
+  joinedAt       DateTime @default(now()) @map("joined_at") @db.Timestamptz(6)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  staff        Staff        @relation(fields: [staffId], references: [id], onDelete: Restrict)
+
+  @@unique([conversationId, staffId])
+  @@index([staffId])
+  @@map("conversation_participants")
+}
+
+model Message {
+  id              String      @id @default(uuid()) @db.Uuid
+  conversationId  String      @map("conversation_id") @db.Uuid
+  senderPatientId String?     @map("sender_patient_id") @db.Uuid
+  senderStaffId   String?     @map("sender_staff_id") @db.Uuid
+  messageType     MessageType @default(text) @map("message_type")
+  messageContent  String?     @map("message_content")
+  attachmentUrl   String?     @map("attachment_url")
+  isRead          Boolean     @default(false) @map("is_read")
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  conversation  Conversation @relation(fields: [conversationId], references: [id], onDelete: Restrict)
+  senderPatient Patient?     @relation(fields: [senderPatientId], references: [id], onDelete: Restrict)
+  senderStaff   Staff?       @relation(fields: [senderStaffId], references: [id], onDelete: Restrict)
+
+  @@index([conversationId, createdAt])
+  @@index([senderPatientId])
+  @@index([senderStaffId])
+  @@map("messages")
+}
