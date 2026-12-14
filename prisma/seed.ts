@@ -4,6 +4,8 @@ import { prisma } from "../src/lib/prisma.js";
 
 const PERMISSIONS = [
   "patients.read",
+  "patients.update",
+  "patients.status",
   "bookings.read",
   "bookings.manage",
   "orders.read",
@@ -20,6 +22,7 @@ const ROLES: Record<string, string[]> = {
   admin: PERMISSIONS,
   receptionist: [
     "patients.read",
+    "patients.update",
     "bookings.read",
     "bookings.manage",
     "orders.read",

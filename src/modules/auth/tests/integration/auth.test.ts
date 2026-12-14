@@ -14,7 +14,7 @@ process.env.DATABASE_URL = "postgresql://test:test@localhost:5432/test";
 process.env.JWT_SECRET = "test-secret";
 process.env.LOG_LEVEL = "silent";
 
-const asyncMock = () => jest.fn<(...args: any[]) => Promise<any>>();
+const asyncMock = () => jest.fn<(...args: unknown[]) => Promise<unknown>>();
 
 const repo = {
   patientEmailExists: asyncMock(),
@@ -42,6 +42,7 @@ jest.unstable_mockModule("../../../../shared/utils/mailer.js", () => ({
   sendVerificationEmail: asyncMock(),
   sendPasswordResetEmail: asyncMock(),
 }));
+jest.unstable_mockModule("../../../../lib/prisma.js", () => ({ prisma: {} }));
 jest.unstable_mockModule("../../../../../generated/prisma/client.js", () => ({
   AccountStatus: { active: "active", inactive: "inactive", suspended: "suspended" },
   AuthTokenType: {

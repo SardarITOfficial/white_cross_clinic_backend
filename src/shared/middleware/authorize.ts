@@ -28,3 +28,14 @@ export const requirePermission =
     }
     next();
   };
+
+export const requirePatient = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): void => {
+  if (req.user?.kind !== "patient") {
+    return next(new AppError("Forbidden", 403));
+  }
+  next();
+};

@@ -6,6 +6,7 @@ import httpLogger from "./shared/logger/httpLogger.js";
 import errorHandler from "./shared/errors/errorHandler.js";
 import swaggerUi from "swagger-ui-express";
 import authRoutes from "./modules/auth/authRoutes.js";
+import patientRoutes from "./modules/patient/patientRoutes.js";
 import swaggerSpec from "./config/swagger.js";
 const app: Application = express();
 app.use(httpLogger);
@@ -84,7 +85,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/v1/patients", patientRoutes);
 app.use(errorHandler);
 
 export default app;

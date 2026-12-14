@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import sendResponse from "../utils/response.js";
 
 interface CustomError extends Error {
@@ -7,8 +7,9 @@ interface CustomError extends Error {
 
 const errorHandler = (
   err: CustomError,
-  req: Request,
+  _req: Request,
   res: Response,
+  _next: NextFunction,
 ): void => {
   const statusCode: number = err.statusCode || 500;
   const message: string = err.message || "Internal Server Error";

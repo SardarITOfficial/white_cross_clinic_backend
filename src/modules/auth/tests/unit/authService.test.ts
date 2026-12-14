@@ -11,7 +11,7 @@ import bcrypt from "bcryptjs";
 process.env.DATABASE_URL = "postgresql://test:test@localhost:5432/test";
 process.env.JWT_SECRET = "test-secret";
 
-const asyncMock = () => jest.fn<(...args: any[]) => Promise<any>>();
+const asyncMock = () => jest.fn<(...args: unknown[]) => Promise<unknown>>();
 
 const repo = {
   patientEmailExists: asyncMock(),
