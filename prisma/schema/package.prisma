@@ -18,9 +18,9 @@ model Package {
 
   category     Category?     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   tests        PackageTest[]
-  cartItems    CartItem[]    // NEW
+  cartItems    CartItem[] // NEW
   bookingItems BookingItem[] // NEW
-  orderItems   OrderItem[]   // NEW
+  orderItems   OrderItem[] // NEW
 
   @@index([categoryId])
   @@map("packages")

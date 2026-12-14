@@ -11,8 +11,8 @@ model Category {
   updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
 
-  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
-  children Category[] @relation("CategoryTree")
+  parent   Category?     @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Category[]    @relation("CategoryTree")
   tests    MedicalTest[]
   packages Package[]
 
@@ -42,9 +42,9 @@ model MedicalTest {
 
   category     Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   packageTests PackageTest[]
-  cartItems    CartItem[]    // NEW
+  cartItems    CartItem[] // NEW
   bookingItems BookingItem[] // NEW
-  orderItems   OrderItem[]   // NEW
+  orderItems   OrderItem[] // NEW
 
   @@index([categoryId])
   @@map("medical_tests")
