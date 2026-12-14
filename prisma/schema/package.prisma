@@ -1,0 +1,38 @@
+model Package {
+  id                      String    @id @default(uuid()) @db.Uuid
+  categoryId              String?   @map("category_id") @db.Uuid
+  name                    String    @db.VarChar(255)
+  slug                    String    @unique @db.VarChar(255)
+  packageCode             String    @unique @map("package_code") @db.VarChar(100)
+  shortDescription        String?   @map("short_description")
+  description             String?
+  preparationInstructions String?   @map("preparation_instructions")
+  price                   Decimal   @db.Decimal(10, 2)
+  compareAtPrice          Decimal?  @map("compare_at_price") @db.Decimal(10, 2)
+  image                   String?
+  isActive                Boolean   @default(true) @map("is_active")
+  isFeatured              Boolean   @default(false) @map("is_featured")
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt               DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  category Category?     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  tests    PackageTest[]
+
+  @@index([categoryId])
+  @@map("packages")
+}
+
+model PackageTest {
+  id            String   @id @default(uuid()) @db.Uuid
+  packageId     String   @map("package_id") @db.Uuid
+  medicalTestId String   @map("medical_test_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  package     Package     @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  medicalTest MedicalTest @relation(fields: [medicalTestId], references: [id], onDelete: Restrict)
+
+  @@unique([packageId, medicalTestId])
+  @@index([medicalTestId])
+  @@map("package_tests")
+}
