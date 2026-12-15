@@ -10,6 +10,8 @@ import patientRoutes from "./modules/patient/patientRoutes.js";
 import swaggerSpec from "./config/swagger.js";
 import staffRoutes from "./modules/staff/staffRoutes.js";
 import doctorRoutes from "./modules/doctor/doctorRoutes.js";
+import categoryRoutes from "./modules/category/categoryRoutes.js";
+import medicalTestRoutes from "./modules/medicalTest/medicalTestRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -90,6 +92,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/v1/patients", patientRoutes);
 app.use("/api/v1/admin/staff", staffRoutes);
 app.use("/api/v1/doctors", doctorRoutes);
+app.use("/api/v1/categories", categoryRoutes);
+app.use("/api/v1/medical-tests", medicalTestRoutes);
 app.use(errorHandler);
 
 export default app;
