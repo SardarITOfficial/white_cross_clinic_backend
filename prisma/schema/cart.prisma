@@ -31,6 +31,8 @@ model CartItem {
   medicalTest MedicalTest? @relation(fields: [medicalTestId], references: [id], onDelete: Cascade)
   package     Package?     @relation(fields: [packageId], references: [id], onDelete: Cascade)
 
+  @@unique([cartId, medicalTestId])
+  @@unique([cartId, packageId])
   @@index([cartId])
   @@map("cart_items")
 }
