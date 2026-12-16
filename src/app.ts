@@ -18,6 +18,7 @@ import bookingRoutes from "./modules/booking/bookingRoutes.js";
 import paymentRoutes from "./modules/payment/paymentRoutes.js";
 import conversationRoutes from "./modules/conversation/conversationRoutes.js";
 import notificationRoutes from "./modules/notification/notificationRoutes.js";
+import couponRoutes from "./modules/coupon/couponRoutes.js";
 import { stripeWebhook } from "./modules/payment/paymentController.js";
 const app: Application = express();
 app.use(httpLogger);
@@ -112,6 +113,7 @@ app.use("/api/v1/bookings", bookingRoutes);
 app.use("/api/v1/payments", paymentRoutes);
 app.use("/api/v1/conversations", conversationRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
+app.use("/api/v1/coupons", couponRoutes);
 app.use(errorHandler);
 
 export default app;
