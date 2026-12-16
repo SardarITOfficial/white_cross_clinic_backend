@@ -191,7 +191,7 @@ router.patch("/:id/read", conversationController.markRead);
  *           schema: { $ref: '#/components/schemas/AddParticipantRequest' }
  *     responses:
  *       201: { description: Participant added }
- *       400: { description: Validation error, inactive staff or role not allowed }
+ *       400: { description: Validation error or inactive staff or role not allowed }
  *       401: { description: Unauthenticated }
  *       403: { description: Forbidden }
  *       404: { description: Conversation or staff member not found }
