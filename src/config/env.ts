@@ -35,6 +35,9 @@ const env = {
     Number(process.env.REFRESH_TOKEN_EXPIRES_IN_DAYS) || 7,
   clientUrl: process.env.CLIENT_URL || "http://localhost:3000",
   databaseProvider,
+  stripeSecretKey: process.env.STRIPE_SECRET_KEY || "",
+  stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
+  stripeCurrency: (process.env.STRIPE_CURRENCY || "").toLowerCase(),
 };
 
 export default env;
