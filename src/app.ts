@@ -14,6 +14,7 @@ import categoryRoutes from "./modules/category/categoryRoutes.js";
 import medicalTestRoutes from "./modules/medicalTest/medicalTestRoutes.js";
 import packageRoutes from "./modules/package/packageRoutes.js";
 import cartRoutes from "./modules/cart/cartRoutes.js";
+import bookingRoutes from "./modules/booking/bookingRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -98,6 +99,7 @@ app.use("/api/v1/categories", categoryRoutes);
 app.use("/api/v1/medical-tests", medicalTestRoutes);
 app.use("/api/v1/packages", packageRoutes);
 app.use("/api/v1/cart", cartRoutes);
+app.use("/api/v1/bookings", bookingRoutes);
 app.use(errorHandler);
 
 export default app;
