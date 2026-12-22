@@ -192,6 +192,11 @@ export type Refund = Prisma.RefundModel
  */
 export type PaymentWebhookEvent = Prisma.PaymentWebhookEventModel
 /**
+ * Model DoctorSchedule
+ * 
+ */
+export type DoctorSchedule = Prisma.DoctorScheduleModel
+/**
  * Model StaffProfile
  * 
  */

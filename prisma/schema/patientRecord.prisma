@@ -1,0 +1,14 @@
+model PatientRecord {
+  id        String   @id @default(uuid()) @db.Uuid
+  patientId String   @map("patient_id") @db.Uuid
+  doctorId  String   @map("doctor_id") @db.Uuid
+  condition String?  @db.VarChar(255)
+  notes     String?
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  doctor  Staff   @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+
+  @@unique([patientId, doctorId])
+  @@map("patient_records")
+}

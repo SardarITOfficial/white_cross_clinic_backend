@@ -81,6 +81,7 @@ export const ModelName = {
   Payment: 'Payment',
   Refund: 'Refund',
   PaymentWebhookEvent: 'PaymentWebhookEvent',
+  DoctorSchedule: 'DoctorSchedule',
   StaffProfile: 'StaffProfile',
   DoctorProfile: 'DoctorProfile',
   RefreshToken: 'RefreshToken',
@@ -549,6 +550,19 @@ export const PaymentWebhookEventScalarFieldEnum = {
 } as const
 
 export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum]
+
+
+export const DoctorScheduleScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  day: 'day',
+  shift: 'shift',
+  from: 'from',
+  to: 'to',
+  createdAt: 'createdAt'
+} as const
+
+export type DoctorScheduleScalarFieldEnum = (typeof DoctorScheduleScalarFieldEnum)[keyof typeof DoctorScheduleScalarFieldEnum]
 
 
 export const StaffProfileScalarFieldEnum = {

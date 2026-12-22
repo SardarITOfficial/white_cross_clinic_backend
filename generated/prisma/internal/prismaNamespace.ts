@@ -427,6 +427,7 @@ export const ModelName = {
   Payment: 'Payment',
   Refund: 'Refund',
   PaymentWebhookEvent: 'PaymentWebhookEvent',
+  DoctorSchedule: 'DoctorSchedule',
   StaffProfile: 'StaffProfile',
   DoctorProfile: 'DoctorProfile',
   RefreshToken: 'RefreshToken',
@@ -447,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appointment" | "auditLog" | "patient" | "staff" | "role" | "permission" | "staffRole" | "rolePermission" | "booking" | "bookingItem" | "cart" | "cartItem" | "category" | "medicalTest" | "conversation" | "conversationParticipant" | "message" | "coupon" | "couponUsage" | "notification" | "emailLog" | "order" | "orderItem" | "package" | "packageTest" | "patientProfile" | "patientAddress" | "payment" | "refund" | "paymentWebhookEvent" | "staffProfile" | "doctorProfile" | "refreshToken" | "authToken" | "user"
+    modelProps: "appointment" | "auditLog" | "patient" | "staff" | "role" | "permission" | "staffRole" | "rolePermission" | "booking" | "bookingItem" | "cart" | "cartItem" | "category" | "medicalTest" | "conversation" | "conversationParticipant" | "message" | "coupon" | "couponUsage" | "notification" | "emailLog" | "order" | "orderItem" | "package" | "packageTest" | "patientProfile" | "patientAddress" | "payment" | "refund" | "paymentWebhookEvent" | "doctorSchedule" | "staffProfile" | "doctorProfile" | "refreshToken" | "authToken" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2671,6 +2672,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DoctorSchedule: {
+      payload: Prisma.$DoctorSchedulePayload<ExtArgs>
+      fields: Prisma.DoctorScheduleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DoctorScheduleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DoctorScheduleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+        }
+        findFirst: {
+          args: Prisma.DoctorScheduleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DoctorScheduleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+        }
+        findMany: {
+          args: Prisma.DoctorScheduleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>[]
+        }
+        create: {
+          args: Prisma.DoctorScheduleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+        }
+        createMany: {
+          args: Prisma.DoctorScheduleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DoctorScheduleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>[]
+        }
+        delete: {
+          args: Prisma.DoctorScheduleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+        }
+        update: {
+          args: Prisma.DoctorScheduleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+        }
+        deleteMany: {
+          args: Prisma.DoctorScheduleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DoctorScheduleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DoctorScheduleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>[]
+        }
+        upsert: {
+          args: Prisma.DoctorScheduleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+        }
+        aggregate: {
+          args: Prisma.DoctorScheduleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDoctorSchedule>
+        }
+        groupBy: {
+          args: Prisma.DoctorScheduleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DoctorScheduleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DoctorScheduleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DoctorScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
     StaffProfile: {
       payload: Prisma.$StaffProfilePayload<ExtArgs>
       fields: Prisma.StaffProfileFieldRefs
@@ -3527,6 +3602,19 @@ export const PaymentWebhookEventScalarFieldEnum = {
 export type PaymentWebhookEventScalarFieldEnum = (typeof PaymentWebhookEventScalarFieldEnum)[keyof typeof PaymentWebhookEventScalarFieldEnum]
 
 
+export const DoctorScheduleScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  day: 'day',
+  shift: 'shift',
+  from: 'from',
+  to: 'to',
+  createdAt: 'createdAt'
+} as const
+
+export type DoctorScheduleScalarFieldEnum = (typeof DoctorScheduleScalarFieldEnum)[keyof typeof DoctorScheduleScalarFieldEnum]
+
+
 export const StaffProfileScalarFieldEnum = {
   id: 'id',
   staffId: 'staffId',
@@ -3930,6 +4018,34 @@ export type ListEnumWebhookProcessingStatusFieldRefInput<$PrismaModel> = FieldRe
 
 
 /**
+ * Reference to a field of type 'Weekday'
+ */
+export type EnumWeekdayFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Weekday'>
+    
+
+
+/**
+ * Reference to a field of type 'Weekday[]'
+ */
+export type ListEnumWeekdayFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Weekday[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Shift'
+ */
+export type EnumShiftFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Shift'>
+    
+
+
+/**
+ * Reference to a field of type 'Shift[]'
+ */
+export type ListEnumShiftFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Shift[]'>
+    
+
+
+/**
  * Reference to a field of type 'AuthTokenType'
  */
 export type EnumAuthTokenTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthTokenType'>
@@ -4151,6 +4267,7 @@ export type GlobalOmitConfig = {
   payment?: Prisma.PaymentOmit
   refund?: Prisma.RefundOmit
   paymentWebhookEvent?: Prisma.PaymentWebhookEventOmit
+  doctorSchedule?: Prisma.DoctorScheduleOmit
   staffProfile?: Prisma.StaffProfileOmit
   doctorProfile?: Prisma.DoctorProfileOmit
   refreshToken?: Prisma.RefreshTokenOmit

@@ -150,6 +150,27 @@ export const WebhookProcessingStatus = {
 export type WebhookProcessingStatus = (typeof WebhookProcessingStatus)[keyof typeof WebhookProcessingStatus]
 
 
+export const Weekday = {
+  Monday: 'Monday',
+  Tuesday: 'Tuesday',
+  Wednesday: 'Wednesday',
+  Thursday: 'Thursday',
+  Friday: 'Friday',
+  Saturday: 'Saturday',
+  Sunday: 'Sunday'
+} as const
+
+export type Weekday = (typeof Weekday)[keyof typeof Weekday]
+
+
+export const Shift = {
+  morning: 'morning',
+  evening: 'evening'
+} as const
+
+export type Shift = (typeof Shift)[keyof typeof Shift]
+
+
 export const AuthTokenType = {
   EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
   PASSWORD_RESET: 'PASSWORD_RESET'

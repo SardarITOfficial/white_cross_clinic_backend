@@ -31,7 +31,7 @@ model Patient {
   refreshTokens RefreshToken[]
   authTokens    AuthToken[]
   appointments  Appointment[]
-
+  records       PatientRecord[]
   @@map("patients")
 }
 
@@ -61,6 +61,7 @@ model Staff {
   authTokens               AuthToken[]
   appointments             Appointment[]
   schedules                DoctorSchedule[]
+  patientRecords           PatientRecord[]
   @@map("staff")
 }
 
