@@ -31,7 +31,41 @@ const ROLES: Record<string, string[]> = {
     "messages.send",
   ],
   doctor: ["patients.read", "bookings.read", "messages.read", "messages.send"],
+  nurse: ["patients.read", "messages.read", "messages.send"],
 };
+
+const DEFAULT_STAFF = [
+  { role: "doctor", firstName: "Default", lastName: "Doctor", email: "doctor@whitecross.test" },
+  { role: "nurse", firstName: "Default", lastName: "Nurse", email: "nurse@whitecross.test" },
+  { role: "receptionist", firstName: "Default", lastName: "Receptionist", email: "reception@whitecross.test" },
+];
+
+async function seedStaff(
+  roleName: string,
+  firstName: string,
+  lastName: string,
+  email: string,
+  password: string,
+) {
+  const staff = await prisma.staff.upsert({
+    where: { email },
+    update: {},
+    create: {
+      firstName,
+      lastName,
+      email,
+      passwordHash: await bcrypt.hash(password, 10),
+    },
+  });
+  const role = await prisma.role.findUniqueOrThrow({
+    where: { name: roleName },
+  });
+  await prisma.staffRole.upsert({
+    where: { staffId_roleId: { staffId: staff.id, roleId: role.id } },
+    update: {},
+    create: { staffId: staff.id, roleId: role.id },
+  });
+}
 
 async function main() {
   for (const name of PERMISSIONS) {
@@ -65,28 +99,38 @@ async function main() {
 
   const email = process.env.SEED_ADMIN_EMAIL?.toLowerCase();
   const password = process.env.SEED_ADMIN_PASSWORD;
-  if (!email || !password) {
+  if (email && password) {
+    await seedStaff("admin", "System", "Admin", email, password);
+  } else {
     console.warn("SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD not set, skipping admin");
+  }
+// your-default-password
+  const defaultPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (!defaultPassword) {
+    console.warn("SEED_DEFAULT_PASSWORD not set, skipping default accounts");
     return;
   }
 
-  const admin = await prisma.staff.upsert({
-    where: { email },
+  for (const account of DEFAULT_STAFF) {
+    await seedStaff(
+      account.role,
+      account.firstName,
+      account.lastName,
+      account.email,
+      defaultPassword,
+    );
+  }
+
+  await prisma.patient.upsert({
+    where: { email: "patient@whitecross.test" },
     update: {},
     create: {
-      firstName: "System",
-      lastName: "Admin",
-      email,
-      passwordHash: await bcrypt.hash(password, 10),
+      firstName: "Default",
+      lastName: "Patient",
+      email: "patient@whitecross.test",
+      passwordHash: await bcrypt.hash(defaultPassword, 10),
+      emailVerifiedAt: new Date(),
     },
-  });
-  const adminRole = await prisma.role.findUniqueOrThrow({
-    where: { name: "admin" },
-  });
-  await prisma.staffRole.upsert({
-    where: { staffId_roleId: { staffId: admin.id, roleId: adminRole.id } },
-    update: {},
-    create: { staffId: admin.id, roleId: adminRole.id },
   });
 }
 

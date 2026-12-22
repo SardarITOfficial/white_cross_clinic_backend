@@ -21,6 +21,7 @@ import notificationRoutes from "./modules/notification/notificationRoutes.js";
 import couponRoutes from "./modules/coupon/couponRoutes.js";
 import { stripeWebhook } from "./modules/payment/paymentController.js";
 import orderRoutes from "./modules/order/orderRoutes.js";
+import appointmentRoutes from "./modules/appointment/appointmentRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -117,6 +118,7 @@ app.use("/api/v1/payments", paymentRoutes);
 app.use("/api/v1/conversations", conversationRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
 app.use("/api/v1/coupons", couponRoutes);
+app.use("/api/v1/appointments", appointmentRoutes);
 app.use(errorHandler);
 
 export default app;

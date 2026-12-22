@@ -1,0 +1,33 @@
+enum AppointmentType {
+  in_person
+  video_call
+  phone_call
+}
+
+enum AppointmentStatus {
+  scheduled
+  waiting
+  in_consultation
+  consulted
+  cancelled
+}
+
+model Appointment {
+  id              String            @id @default(uuid()) @db.Uuid
+  patientId       String            @map("patient_id") @db.Uuid
+  doctorId        String            @map("doctor_id") @db.Uuid
+  appointmentDate DateTime          @map("appointment_date") @db.Date
+  appointmentTime DateTime          @map("appointment_time") @db.Time(6)
+  type            AppointmentType   @default(in_person)
+  reason          String?           @db.VarChar(255)
+  status          AppointmentStatus @default(scheduled)
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  doctor  Staff   @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+
+  @@index([doctorId, appointmentDate])
+  @@index([patientId])
+  @@map("appointments")
+}

@@ -30,6 +30,7 @@ model Patient {
   couponUsages  CouponUsage[] // NEW
   refreshTokens RefreshToken[]
   authTokens    AuthToken[]
+  appointments  Appointment[]
 
   @@map("patients")
 }
@@ -58,7 +59,7 @@ model Staff {
   auditLogs                AuditLog[] // NEW
   refreshTokens            RefreshToken[]
   authTokens               AuthToken[]
-
+  appointments             Appointment[]
   @@map("staff")
 }
 
