@@ -60,6 +60,7 @@ model Staff {
   refreshTokens            RefreshToken[]
   authTokens               AuthToken[]
   appointments             Appointment[]
+  schedules                DoctorSchedule[]
   @@map("staff")
 }
 
