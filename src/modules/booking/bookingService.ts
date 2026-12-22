@@ -246,12 +246,13 @@ export const createBooking = async (
   return toBookingDetail(record);
 };
 
-export const listMyBookings = (patientId: string, query: BookingListQuery) =>
-  paginate({ ...buildFilters(query), patientId }, query.page, query.limit);
+export const listMyBookings = async (
+  patientId: string,
+  query: BookingListQuery,
+) => paginate({ ...buildFilters(query), patientId }, query.page, query.limit);
 
-export const listAllBookings = (query: BookingListQuery) =>
+export const listAllBookings = async (query: BookingListQuery) =>
   paginate(buildFilters(query), query.page, query.limit);
-
 export const getBooking = async (user: AuthenticatedUser, id: string) => {
   assertUuid(id);
   const booking = ensureViewable(

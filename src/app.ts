@@ -20,6 +20,7 @@ import conversationRoutes from "./modules/conversation/conversationRoutes.js";
 import notificationRoutes from "./modules/notification/notificationRoutes.js";
 import couponRoutes from "./modules/coupon/couponRoutes.js";
 import { stripeWebhook } from "./modules/payment/paymentController.js";
+import orderRoutes from "./modules/order/orderRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -68,7 +69,6 @@ const swaggerCustomCss = `
   }
 `;
 // app.use(xss());
-
 app.use(
   cors({
     origin: ["http://localhost:3000", "http://192.168.0.105:3000"],
@@ -76,6 +76,13 @@ app.use(
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
+);
+
+// Stripe needs the raw body, so this must stay above express.json()
+app.post(
+  "/api/v1/payments/webhook/stripe",
+  express.raw({ type: "application/json" }),
+  stripeWebhook,
 );
 
 app.use(express.json({ limit: "10kb" }));
@@ -89,11 +96,6 @@ app.use(
   }),
 );
 app.use(httpLogger);
-app.post(
-  "/api/v1/payments/webhook/stripe",
-  express.raw({ type: "application/json" }),
-  stripeWebhook,
-);
 app.get("/api-docs", (req, res) => {
   res.redirect("/api-docs/");
 });
@@ -110,6 +112,7 @@ app.use("/api/v1/medical-tests", medicalTestRoutes);
 app.use("/api/v1/packages", packageRoutes);
 app.use("/api/v1/cart", cartRoutes);
 app.use("/api/v1/bookings", bookingRoutes);
+app.use("/api/v1/orders", orderRoutes);
 app.use("/api/v1/payments", paymentRoutes);
 app.use("/api/v1/conversations", conversationRoutes);
 app.use("/api/v1/notifications", notificationRoutes);

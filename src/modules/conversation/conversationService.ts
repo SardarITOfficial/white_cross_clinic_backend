@@ -212,7 +212,7 @@ export const startConversation = async (
   return toConversationDetail(record);
 };
 
-export const listMyConversations = (
+export const listMyConversations = async (
   patientId: string,
   query: ConversationListQuery,
 ) =>
@@ -223,7 +223,7 @@ export const listMyConversations = (
     query.limit,
   );
 
-export const listStaffConversations = (
+export const listStaffConversations = async (
   user: AuthenticatedUser,
   query: ConversationListQuery,
 ) =>
