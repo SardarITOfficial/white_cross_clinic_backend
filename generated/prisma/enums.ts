@@ -9,6 +9,26 @@
 * 🟢 You can import this file directly.
 */
 
+export const AppointmentType = {
+  in_person: 'in_person',
+  video_call: 'video_call',
+  phone_call: 'phone_call'
+} as const
+
+export type AppointmentType = (typeof AppointmentType)[keyof typeof AppointmentType]
+
+
+export const AppointmentStatus = {
+  scheduled: 'scheduled',
+  waiting: 'waiting',
+  in_consultation: 'in_consultation',
+  consulted: 'consulted',
+  cancelled: 'cancelled'
+} as const
+
+export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
+
+
 export const AccountStatus = {
   active: 'active',
   inactive: 'inactive',

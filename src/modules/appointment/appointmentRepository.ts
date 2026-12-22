@@ -15,11 +15,19 @@ const appointmentSelect = {
   patient: { select: { id: true, firstName: true, lastName: true } },
 } satisfies Prisma.AppointmentSelect;
 
-export const listByDoctorAndDate = (doctorId: string, appointmentDate: Date) =>
+export const listByDoctorAndDate = (
+  doctorId: string,
+  appointmentDate?: Date,
+) =>
   db.appointment.findMany({
-    where: { doctorId, appointmentDate },
+    where: { doctorId, ...(appointmentDate ? { appointmentDate } : {}) },
     select: appointmentSelect,
-    orderBy: [{ appointmentTime: "asc" }, { id: "asc" }],
+    orderBy: [
+      { appointmentDate: "desc" },
+      { appointmentTime: "asc" },
+      { id: "asc" },
+    ],
+    take: 200,
   });
 
 export const findAppointmentHeader = (id: string) =>

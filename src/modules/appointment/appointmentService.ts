@@ -39,7 +39,7 @@ export const listDoctorAppointments = async (
 ) => {
   const records = await appointmentRepository.listByDoctorAndDate(
     doctorId,
-    parseDateOnly(date),
+    date === undefined ? undefined : parseDateOnly(date),
   );
 
   const countOf = (status: AppointmentStatusValue) =>

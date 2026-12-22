@@ -65,7 +65,10 @@ describe("listDoctorAppointments", () => {
       "2026-12-22",
     );
 
-    expect(result.items[0]).toMatchObject({ time: "09:30", date: "2026-12-22" });
+    expect(result.items[0]).toMatchObject({
+      time: "09:30",
+      date: "2026-12-22",
+    });
     expect(result.summary).toEqual({ total: 2, waiting: 1, consulted: 1 });
   });
 });
@@ -104,5 +107,16 @@ describe("updateStatus", () => {
     await expect(
       service.updateStatus(ID, "in_consultation", ACTOR),
     ).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it("lists all dates when no date is given", async () => {
+    repo.listByDoctorAndDate.mockResolvedValue([]);
+
+    await service.listDoctorAppointments("doctor-1", undefined);
+
+    expect(repo.listByDoctorAndDate).toHaveBeenCalledWith(
+      "doctor-1",
+      undefined,
+    );
   });
 });
