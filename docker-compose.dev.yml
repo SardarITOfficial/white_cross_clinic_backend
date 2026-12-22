@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile.dev
     container_name: express-api-dev
     ports:
-      - "5000:5000"
+      - "5005:5000"
     env_file:
       - .env
     extra_hosts:
