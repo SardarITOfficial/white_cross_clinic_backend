@@ -13,7 +13,7 @@ const STATUS_TRANSITIONS: Record<
   AppointmentStatusValue,
   readonly AppointmentStatusValue[]
 > = {
-  scheduled: ["waiting", "cancelled"],
+  scheduled: ["waiting", "in_consultation", "cancelled"],
   waiting: ["in_consultation", "cancelled"],
   in_consultation: ["consulted"],
   consulted: [],
